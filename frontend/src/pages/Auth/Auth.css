@@ -1,8 +1,11 @@
 .global-pageBG {
   position: fixed;
+  inset: 0;
   width: 100%;
-  height: 100vh;
-  background-color: #051932;
+  min-height: 100vh;
+  background-color: #15172c;
+  z-index: -1;
+  color: #fff;
 }
 
 .global-cardBG {
@@ -41,6 +44,10 @@
 }
 .auth-card__buttons {
   margin-top: 0.75rem;
+  margin-bottom: 1rem;
+}
+.auth-card__label {
+  color: #ee3e3e;
 }
 
 .auth-card__tab {
@@ -69,7 +76,7 @@
   z-index: 1;
   width: calc(50% - 4px);
   height: calc(100% - 8px);
-  background-color: #006dff;
+  background-color: #1E75EB;
   border-radius: 25px;
   transition-duration: 0.2s;
   transform: translateX(100%);
@@ -83,6 +90,18 @@
 }
 .auth-card__tab:has(.auth-card__tabRegister.hidden) .auth-card__tabIndicator {
   transform: translateX(0%);
+}
+
+.auth-card__tabBtn.hidden {
+  color: #8E9BAE;
+}
+
+.auth-login.hidden {
+  display: none;
+}
+
+.auth-register.hidden {
+  display: none;
 }
 
 /*# sourceMappingURL=Auth.css.map */

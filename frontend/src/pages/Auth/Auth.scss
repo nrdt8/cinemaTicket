@@ -2,9 +2,12 @@
 
 .global-pageBG {
   position: fixed;
+  inset: 0;
   width: 100%;
-  height: 100vh;
+  min-height: 100vh;
   background-color: $pageBG;
+  z-index: -1;
+  color: $text-white;
 }
 
 .global-cardBG {
@@ -46,6 +49,11 @@
 
   &__buttons {
     margin-top: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  &__label {
+    color: $color-red;
   }
 }
 
@@ -102,4 +110,16 @@
       transform: translateX(0%);
     }
   }
+}
+
+.auth-card__tabBtn.hidden {
+  color: $text-description;
+}
+
+.auth-login.hidden {
+  display: none;
+}
+
+.auth-register.hidden {
+  display: none;
 }
