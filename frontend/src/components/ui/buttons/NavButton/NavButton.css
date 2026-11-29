@@ -1,0 +1,33 @@
+.navigator__button {
+  padding: 15px 15px;
+  border-radius: 15px;
+  color: #8E9BAE;
+  font-size: 14px;
+  width: 100%;
+  text-align: left;
+  transition-duration: 0.2s;
+  display: flex;
+}
+.navigator__button__icon svg {
+  width: 22px;
+  height: 22px;
+}
+.navigator__button__icon {
+  margin-right: 7px;
+}
+.navigator__button.active:not(.exit) {
+  color: #fff;
+  background: linear-gradient(90deg, rgba(35, 130, 255, 0.28) 0%, rgba(35, 130, 255, 0.1) 100%);
+  border: 1px solid rgba(59, 150, 255, 0.28);
+  box-shadow: 0 8px 22px -6px rgba(35, 130, 255, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.navigator__button:not(.active):hover:not(.exit) {
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+}
+.navigator__button.exit:hover {
+  background: rgba(244, 63, 94, 0.1);
+  color: rgb(251, 113, 133, var(--tw-text-opacity, 1));
+}
+
+/*# sourceMappingURL=NavButton.css.map */

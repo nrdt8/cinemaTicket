@@ -1,0 +1,26 @@
+.navigator {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 256px;
+  height: 100vh;
+  background: rgba(10, 15, 26, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 1.5rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+}
+.navigator__logo {
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+}
+.navigator__nav__list {
+  margin-top: 1.7rem;
+}
+.navigator__nav__list__item {
+  margin-bottom: 10px;
+}
+
+/*# sourceMappingURL=Navigator.css.map */

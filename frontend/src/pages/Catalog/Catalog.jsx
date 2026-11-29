@@ -1,7 +1,13 @@
-const Catalog = () => {
+import Navigator from '../../components/layout/Navigator/Navigator.jsx'
+
+function Catalog () {
     return (
-        <div>hello</div>
+        <div className="global-pageBG">
+            <Navigator isActive="Catalog" />
+
+
+        </div>
     )
 }
 
-export default Catalog
+export default Catalog;

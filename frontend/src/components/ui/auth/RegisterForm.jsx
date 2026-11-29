@@ -4,6 +4,7 @@ import {useState} from "react";
 import LockIcon from "../icons/LockIcon.jsx";
 import AuthButton from "../buttons/AuthButton/AuthButton.jsx";
 import {useNavigate} from "react-router-dom";
+import useAuth from "../../../context/useAuth.jsx";
 
 const RegisterForm = ({isRegister}) => {
     const [firstName, setFirstName] = useState("");
@@ -12,6 +13,8 @@ const RegisterForm = ({isRegister}) => {
     const [password, setPassword] = useState("");
 
     const [message, setMessage] = useState("");
+
+    const { setUser } = useAuth();
 
     const errors = {
         INVALID_FIELD_TYPE: "Некорректные данные",
@@ -74,6 +77,23 @@ const RegisterForm = ({isRegister}) => {
             }
 
             localStorage.setItem("token", dataLogin.token);
+
+            const profileResponse = await fetch(
+                "http://localhost:3000/api/auth/profile",
+                {
+                    headers: {
+                        Authorization: `Bearer ${dataLogin.token}`,
+                    },
+                }
+            );
+
+            const profileData = await profileResponse.json();
+
+            if (!profileResponse.ok) {
+                throw new Error("Не удалось получить профиль");
+            }
+
+            setUser(profileData.data);
 
             navigate("/catalog");
 

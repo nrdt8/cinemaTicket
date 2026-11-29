@@ -2,6 +2,7 @@ import { Routes, Route } from "react-router-dom";
 
 import "./styles/main.scss";
 import Catalog from "./pages/Catalog/Catalog.jsx";
+import Profile from "./pages/Profile/Profile.jsx";
 import Auth from "./pages/Auth/Auth.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 
@@ -22,6 +23,15 @@ function App() {
                 element={
                     <ProtectedRoute>
                         <Catalog />
+                    </ProtectedRoute>
+                }
+            />
+
+            <Route
+                path="/profile"
+                element={
+                    <ProtectedRoute>
+                        <Profile />
                     </ProtectedRoute>
                 }
             />

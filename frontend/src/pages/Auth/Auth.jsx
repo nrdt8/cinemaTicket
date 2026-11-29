@@ -14,7 +14,7 @@ function Auth () {
 
             <div className="global-cardBG auth-card">
                 <div className="auth-card__logo">
-                    cinemaTicket
+                    CinemaTicket
                 </div>
                 <div className="auth-card__description">
                     Твои любимые фильмы в одном месте

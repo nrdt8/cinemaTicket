@@ -1,5 +1,25 @@
+@use './variables' as *;
+
 body {
   font-family: "Inter", sans-serif;
   font-optical-sizing: auto;
   font-style: normal;
+}
+
+.global-pageBG {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  min-height: 100vh;
+  z-index: -1;
+  color: $text-white;
+  background: radial-gradient(ellipse 65% 45% at 62% 18%, rgba(33, 133, 255, 0.14) 0%, rgba(19, 85, 190, 0.05) 48%, transparent 78%), radial-gradient(circle at 18% 82%, rgba(33, 133, 255, 0.08) 0%, transparent 45%), linear-gradient(180deg, #090E18 0%, #070B12 100%)
+}
+
+.global-cardBG {
+  background: linear-gradient(180deg, rgba(16, 23, 36, 0.88) 0%, rgba(12, 18, 29, 0.94) 100%);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 28px 65px -12px rgba(0, 0, 0, 0.78), 0 0 40px -10px rgba(38, 132, 255, 0.14), inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
 }
