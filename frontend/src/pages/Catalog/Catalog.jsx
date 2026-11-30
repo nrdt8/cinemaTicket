@@ -4,8 +4,6 @@ function Catalog () {
     return (
         <div className="global-pageBG">
             <Navigator isActive="Catalog" />
-
-
         </div>
     )
 }

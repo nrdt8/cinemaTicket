@@ -5,7 +5,7 @@ function ProtectedRoute({ children }) {
     const { user, loading } = useAuth();
 
     if (loading) {
-        return <p>Загрузка...</p>;
+        return <p className="global-pageBG">Загрузка...</p>;
     }
 
     if (!user) {

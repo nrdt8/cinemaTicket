@@ -1,0 +1,91 @@
+.profile-container {
+  max-width: 960px;
+  padding: 2rem;
+  margin: 0 auto;
+}
+
+.profile__header {
+  width: 100%;
+  display: flex;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: radial-gradient(circle at 86% 35%, rgba(35, 130, 255, 0.2) 0%, rgba(20, 75, 175, 0.07) 42%, transparent 70%), radial-gradient(circle at 72% 95%, rgba(35, 130, 255, 0.12) 0%, transparent 48%), linear-gradient(180deg, rgba(17, 25, 40, 0.9) 0%, rgba(13, 19, 32, 0.95) 100%);
+  box-shadow: 0 22px 50px -15px rgba(0, 0, 0, 0.7), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+  padding: 2rem;
+  border-radius: 25px;
+  gap: 1.5rem;
+}
+.profile__header__logo {
+  width: 100px;
+  height: 100px;
+  border-radius: 100%;
+}
+.profile__header__logo img {
+  border-radius: 100%;
+}
+.profile__header__info__name {
+  font-size: 26px;
+  font-weight: 600;
+}
+.profile__header__info__login {
+  font-size: 14px;
+  color: #8E9BAE;
+  margin-top: 0.125rem;
+  margin-bottom: 0.5rem;
+}
+.profile__header__info__role {
+  font-size: 12px;
+  color: rgb(104, 178, 255);
+  padding: 0.25rem 0.875rem;
+  background-color: rgba(24, 56, 104, 0.8);
+  border: 1px solid rgba(43, 127, 255, 0.35);
+  border-radius: 999px;
+}
+.profile__info {
+  margin-top: 1.5rem;
+  font-size: 19px;
+  font-weight: 600;
+}
+.profile__info__pannel {
+  width: 100%;
+  background: linear-gradient(180deg, rgba(16, 23, 37, 0.86) 0%, rgba(12, 18, 30, 0.92) 100%);
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: 0.75rem;
+}
+.profile__info__pannel__line {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 14px;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.profile__info__pannel__line.last {
+  border: none;
+}
+.profile__info__pannel__line__title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: #8E9BAE;
+}
+.profile__info__pannel__line__title__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: rgb(22, 34, 56);
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.profile__info__pannel__line__title__icon svg {
+  color: rgb(90, 158, 255);
+  width: 18px;
+  height: 18px;
+}
+
+/*# sourceMappingURL=Profile.css.map */

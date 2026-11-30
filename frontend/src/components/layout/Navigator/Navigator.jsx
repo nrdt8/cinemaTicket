@@ -22,6 +22,10 @@ function Navigator({ isActive }) {
     };
 
 
+    if (!user) {
+        return <div className="global-pageBG">Загрузка профиля...</div>;
+    }
+
     return (
         <div className="navigator">
             <div className="navigator__top">
@@ -51,7 +55,7 @@ function Navigator({ isActive }) {
                         </li>
 
 
-                        {(user?.role_id === 2 || user?.role_id === 3) && (
+                        {user?.role_id === 3 && (
                                 <li className="navigator__nav__list__item">
 
                                     <NavButton icon={AdminIcon} onClick={() => {navigate('/moderator')}} isActive={isActive} forButton="Moderator">
