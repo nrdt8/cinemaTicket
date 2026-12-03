@@ -6,8 +6,6 @@ import UserIcon from "../../components/ui/icons/UserIcon.jsx";
 import AdminIcon from "../../components/ui/icons/AdminIcon.jsx";
 import DateIcon from "../../components/ui/icons/DateIcon.jsx";
 import useAuth from "../../context/useAuth.jsx";
-import NavButton from "../../components/ui/buttons/NavButton/NavButton.jsx";
-import ExitIcon from "../../components/ui/icons/ExitIcon.jsx";
 
 function Profile () {
 

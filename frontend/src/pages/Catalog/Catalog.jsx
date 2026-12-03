@@ -1,9 +1,18 @@
-import Navigator from '../../components/layout/Navigator/Navigator.jsx'
+import Navigator from "../../components/layout/Navigator/Navigator.jsx";
 
-function Catalog () {
+
+
+
+function Catalog() {
     return (
         <div className="global-pageBG">
             <Navigator isActive="Catalog" />
+
+            <div className="page-container">
+
+
+
+            </div>
         </div>
     )
 }
