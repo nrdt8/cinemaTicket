@@ -1,19 +1,50 @@
-const express = require('express');
-const cors = require('cors');
-const path = require('path');
+require("dotenv").config();
 
-const authRoutes = require('./routes/authRoutes');
-const moviesRoutes = require('./routes/moviesRoutes');
+const express = require("express");
+const cors = require("cors");
+const path = require("path");
+const pool = require("./config/db");
+
+const authRoutes = require("./routes/authRoutes");
+const moviesRoutes = require("./routes/moviesRoutes");
+const sessionsRoutes = require("./routes/sessionsRoutes");
+const bookingsRoutes = require("./routes/bookingsRoutes");
+const adminRoutes = require("./routes/adminRoutes");
 
 const app = express();
+const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
-app.use('/uploads/posters', express.static(path.join(__dirname, 'uploads', 'posters')));
+app.use("/uploads/posters", express.static(path.join(__dirname, "uploads", "posters")));
 
-app.use('/api/auth', authRoutes);
-app.use('/api/movies', moviesRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/movies", moviesRoutes);
+app.use("/api/sessions", sessionsRoutes);
+app.use("/api/bookings", bookingsRoutes);
+app.use("/api/admin", adminRoutes);
 
-app.listen(3000, () => {
-    console.log('Server running on http://localhost:3000');
+// Список активных залов для страницы модератора
+app.get("/api/halls", async (req, res) => {
+    try {
+        const { rows } = await pool.query(
+            `SELECT hall_id, name, hall_type, rows_count, seats_per_row, is_active
+             FROM public.halls
+             WHERE COALESCE(is_active, true) = true
+             ORDER BY hall_id ASC`
+        );
+        return res.status(200).json({
+            status: 200,
+            data: rows,
+        });
+    } catch (error) {
+        console.error("Error in GET /api/halls:", error);
+        return res.status(500).json({
+            error: "Ошибка при получении списка залов",
+        });
+    }
+});
+
+app.listen(PORT, () => {
+    console.log(`Server running on http://localhost:${PORT}`);
 });

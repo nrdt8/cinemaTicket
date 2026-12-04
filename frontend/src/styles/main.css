@@ -142,12 +142,15 @@ body {
   font-style: normal;
 }
 
+html, body {
+  margin: 0;
+  min-height: 100%;
+}
+
 .global-pageBG {
-  position: fixed;
-  inset: 0;
+  position: relative;
   width: 100%;
   min-height: 100vh;
-  z-index: -1;
   color: #fff;
   background: radial-gradient(ellipse 65% 45% at 62% 18%, rgba(33, 133, 255, 0.14) 0%, rgba(19, 85, 190, 0.05) 48%, transparent 78%), radial-gradient(circle at 18% 82%, rgba(33, 133, 255, 0.08) 0%, transparent 45%), linear-gradient(180deg, #090E18 0%, #070B12 100%);
 }
@@ -162,6 +165,7 @@ body {
 
 .page-container {
   padding-left: 256px;
+  min-height: 100vh;
 }
 
 /*# sourceMappingURL=main.css.map */

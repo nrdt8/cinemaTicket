@@ -1,3 +1,179 @@
+.catalog-container {
+  max-width: 1080px;
+  padding: 2rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
 
+.catalog-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 15px;
+  background: linear-gradient(180deg, rgba(15, 24, 42, 0.78) 0%, rgba(11, 18, 33, 0.88) 100%);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 48px -14px rgba(0, 0, 0, 0.68), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+.catalog-dates,
+.catalog-formats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.catalog-date-btn,
+.catalog-format-btn {
+  padding: 8px 13px;
+  border-radius: 11px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: linear-gradient(180deg, rgba(17, 24, 39, 0.92) 0%, rgba(11, 16, 28, 0.96) 100%);
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.15s ease;
+}
+.catalog-date-btn:hover,
+.catalog-format-btn:hover {
+  color: #ffffff;
+  border-color: rgba(96, 165, 250, 0.55);
+  background: rgba(23, 37, 66, 0.92);
+  transform: translateY(-1px);
+}
+.catalog-date-btn.is-active,
+.catalog-format-btn.is-active {
+  color: #ffffff;
+  font-weight: 600;
+  border-color: rgba(96, 165, 250, 0.55);
+  background: rgba(23, 37, 66, 0.92);
+}
+
+.catalog-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.catalog-state {
+  padding: 24px;
+  border-radius: 15px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.catalog-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 15px;
+  background: linear-gradient(180deg, rgba(15, 24, 42, 0.78) 0%, rgba(11, 18, 33, 0.88) 100%);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 48px -14px rgba(0, 0, 0, 0.68), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+}
+.catalog-search-bar__input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border-radius: 11px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(11, 16, 28, 0.92);
+  color: #ffffff;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.catalog-search-bar__input::placeholder {
+  color: #64748b;
+}
+.catalog-search-bar__input:focus {
+  border-color: rgba(96, 165, 250, 0.65);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+}
+.catalog-search-bar__btn {
+  padding: 10px 18px;
+  border-radius: 11px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.15s ease;
+  border: 1px solid rgba(96, 165, 250, 0.55);
+  background: rgba(23, 37, 66, 0.92);
+}
+.catalog-search-bar__btn:hover {
+  box-shadow: 0 0 16px rgba(37, 99, 235, 0.32);
+}
+.catalog-search-bar__reset {
+  padding: 10px 14px;
+  border-radius: 11px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(15, 23, 42, 0.8);
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+.catalog-search-bar__reset:hover {
+  color: #ffffff;
+  border-color: rgba(148, 163, 184, 0.45);
+}
+
+.catalog-date-picker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.catalog-date-picker.is-active .catalog-date-picker__icon-btn {
+  color: #ffffff;
+  border-color: rgba(96, 165, 250, 0.55);
+  background: rgba(23, 37, 66, 0.92);
+}
+.catalog-date-picker__icon-btn {
+  width: 35px;
+  height: 35px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: linear-gradient(180deg, rgba(17, 24, 39, 0.92) 0%, rgba(11, 16, 28, 0.96) 100%);
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+.catalog-date-picker__icon-btn:hover {
+  color: #ffffff;
+  border-color: rgba(96, 165, 250, 0.55);
+  background: rgba(23, 37, 66, 0.92);
+  transform: translateY(-1px);
+}
+.catalog-date-picker__value {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  padding: 0 4px;
+  white-space: nowrap;
+}
+.catalog-date-picker__input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  color-scheme: dark;
+}
 
 /*# sourceMappingURL=Catalog.css.map */

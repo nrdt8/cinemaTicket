@@ -1,0 +1,85 @@
+@use '../../../styles/variables' as *;
+
+.filmCard {
+  background: linear-gradient(180deg, rgba(15, 24, 42, 0.78) 0%, rgba(11, 18, 33, 0.88) 100%);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 48px -14px rgba(0, 0, 0, 0.68), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+  border-radius: 15px;
+
+
+  &-container {
+    padding: 16px;
+  }
+
+  &__images {
+      width: 250px;
+      height: 356px;
+      flex-shrink: 0;
+      overflow: hidden;
+      border-radius: 14px;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;   // заполняет блок без искажений пропорций
+        object-position: center;
+        display: block;
+      }
+
+  }
+
+  &__content {
+    display: flex;
+    gap: 2rem;
+  }
+
+  &__title {
+    font-size: 24px;
+    font-weight: 600;
+  }
+
+  &__about, &__description, &__sessions {
+    font-size: 14px;
+    color: $text-description;
+    padding-top: 10px;
+  }
+
+  &__about {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  &__sessions {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-color: rgb(255 255 255 / 0.06);
+    margin-top: 10px;
+    color: $text-description;
+
+    &__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+
+      &__spans {
+        font-weight: 600;
+        display: flex;
+        gap: 0.3rem;
+      }
+
+      &__buttons {
+        font-size: 11px;
+        color: rgb(102 176 255 / var(--tw-text-opacity, 1));
+      }
+    }
+
+    &__cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 10px;
+      width: 100%;
+    }
+  }
+
+}

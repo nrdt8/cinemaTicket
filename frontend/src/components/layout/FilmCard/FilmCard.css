@@ -1,0 +1,70 @@
+.filmCard {
+  background: linear-gradient(180deg, rgba(15, 24, 42, 0.78) 0%, rgba(11, 18, 33, 0.88) 100%);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 48px -14px rgba(0, 0, 0, 0.68), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+  border-radius: 15px;
+}
+.filmCard-container {
+  padding: 16px;
+}
+.filmCard__images {
+  width: 250px;
+  height: 356px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 14px;
+}
+.filmCard__images img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+.filmCard__content {
+  display: flex;
+  gap: 2rem;
+}
+.filmCard__title {
+  font-size: 24px;
+  font-weight: 600;
+}
+.filmCard__about, .filmCard__description, .filmCard__sessions {
+  font-size: 14px;
+  color: #8E9BAE;
+  padding-top: 10px;
+}
+.filmCard__about {
+  display: flex;
+  gap: 0.5rem;
+}
+.filmCard__sessions {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.06);
+  margin-top: 10px;
+  color: #8E9BAE;
+}
+.filmCard__sessions__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.filmCard__sessions__header__spans {
+  font-weight: 600;
+  display: flex;
+  gap: 0.3rem;
+}
+.filmCard__sessions__header__buttons {
+  font-size: 11px;
+  color: rgb(102, 176, 255, var(--tw-text-opacity, 1));
+}
+.filmCard__sessions__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+/*# sourceMappingURL=FilmCard.css.map */
