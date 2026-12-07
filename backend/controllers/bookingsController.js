@@ -63,12 +63,10 @@ const createBooking = async (req, res) => {
         const sessionId = Number(session_id);
 
         if (!Number.isInteger(sessionId) || sessionId <= 0) {
-            client.release();
             return res.status(400).json({ error: "Некорректный session_id" });
         }
 
         if (!Array.isArray(seats) || seats.length === 0) {
-            client.release();
             return res.status(400).json({ error: "Выберите хотя бы одно место" });
         }
 
@@ -78,7 +76,6 @@ const createBooking = async (req, res) => {
             const seatNum = Number(seat?.seat_number);
 
             if (!Number.isInteger(rowNum) || rowNum <= 0 || !Number.isInteger(seatNum) || seatNum <= 0) {
-                client.release();
                 return res.status(400).json({ error: "Некорректный номер ряда или места" });
             }
 
@@ -93,7 +90,14 @@ const createBooking = async (req, res) => {
         await client.query("BEGIN");
 
         const sessionRes = await client.query(
-            `SELECT s.session_id, s.price, s.status, h.rows_count, h.seats_per_row
+            `SELECT
+                 s.session_id,
+                 s.start_time,
+                 s.end_time,
+                 s.price,
+                 s.status,
+                 h.rows_count,
+                 h.seats_per_row
              FROM public.sessions s
                       JOIN public.halls h ON h.hall_id = s.hall_id
              WHERE s.session_id = $1`,
@@ -102,21 +106,36 @@ const createBooking = async (req, res) => {
 
         if (sessionRes.rows.length === 0) {
             await client.query("ROLLBACK");
-            client.release();
             return res.status(404).json({ error: "Сеанс не найден" });
         }
 
         const sessionInfo = sessionRes.rows[0];
         if (sessionInfo.status === "cancelled") {
             await client.query("ROLLBACK");
-            client.release();
             return res.status(400).json({ error: "Сеанс отменён" });
+        }
+
+        const now = new Date();
+        const startTime = new Date(sessionInfo.start_time);
+        const endTime = sessionInfo.end_time ? new Date(sessionInfo.end_time) : null;
+
+        if (Number.isNaN(startTime.getTime()) || startTime <= now) {
+            await client.query("ROLLBACK");
+            return res.status(400).json({
+                error: "Нельзя забронировать билет на сеанс, который уже начался или прошёл",
+            });
+        }
+
+        if (endTime && !Number.isNaN(endTime.getTime()) && endTime <= now) {
+            await client.query("ROLLBACK");
+            return res.status(400).json({
+                error: "Сеанс уже завершён",
+            });
         }
 
         for (const s of uniqueSeats) {
             if (s.row_number > sessionInfo.rows_count || s.seat_number > sessionInfo.seats_per_row) {
                 await client.query("ROLLBACK");
-                client.release();
                 return res.status(400).json({
                     error: `Место ряд ${s.row_number}, место ${s.seat_number} выходит за пределы зала`,
                 });

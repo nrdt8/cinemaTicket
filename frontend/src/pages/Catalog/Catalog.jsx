@@ -9,7 +9,6 @@ const API_URL = 'http://localhost:3000';
 const DAYS_COUNT = 5;
 const FORMAT_FILTERS = ['Все', 'IMAX', 'VIP'];
 
-// Локальная дата YYYY-MM-DD без сдвига часового пояса
 function formatDateISO(dayOffset = 0) {
     const d = new Date();
     d.setDate(d.getDate() + dayOffset);
@@ -19,7 +18,6 @@ function formatDateISO(dayOffset = 0) {
     return `${year}-${month}-${day}`;
 }
 
-// Подпись для кнопок даты («Сегодня», «Завтра» и далее)
 function formatDayLabel(dayOffset) {
     if (dayOffset === 0) return 'Сегодня';
     if (dayOffset === 1) return 'Завтра';
@@ -33,7 +31,6 @@ function formatDayLabel(dayOffset) {
     });
 }
 
-// Подпись для произвольной даты из календаря
 function formatCustomDateLabel(isoDate) {
     if (!isoDate) return '';
     const [year, month, day] = isoDate.split('-').map(Number);
@@ -52,6 +49,12 @@ function formatCustomDateLabel(isoDate) {
     });
 }
 
+export function isSessionStartedOrPast(session) {
+    if (!session?.start_time) return false;
+    const start = new Date(session.start_time);
+    return !Number.isNaN(start.getTime()) && start <= new Date();
+}
+
 function Catalog() {
     const [movies, setMovies] = useState([]);
     const [selectedDate, setSelectedDate] = useState(() => formatDateISO(0));
@@ -61,8 +64,15 @@ function Catalog() {
     const [activeSessionId, setActiveSessionId] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
+    const [toastMessage, setToastMessage] = useState('');
 
     const dateInputRef = useRef(null);
+
+    useEffect(() => {
+        if (!toastMessage) return;
+        const timer = setTimeout(() => setToastMessage(''), 3200);
+        return () => clearTimeout(timer);
+    }, [toastMessage]);
 
     const dayTabs = Array.from({ length: DAYS_COUNT }, (_, idx) => ({
         offset: idx,
@@ -134,8 +144,6 @@ function Catalog() {
     function handleSearchSubmit(e) {
         e.preventDefault();
         const trimmed = searchInput.trim();
-
-        // Дата остаётся выбранной, формат сбрасываем в «Все», чтобы не отсечь фильм
         setSelectedFormat('Все');
         setActiveSearch(trimmed);
     }
@@ -143,6 +151,14 @@ function Catalog() {
     function handleClearSearch() {
         setSearchInput('');
         setActiveSearch('');
+    }
+
+    function handleSelectSession(session) {
+        if (isSessionStartedOrPast(session)) {
+            setToastMessage('Этот сеанс уже начался или прошёл — бронирование закрыто');
+            return;
+        }
+        setActiveSessionId(session.session_id);
     }
 
     const visibleMovies = useMemo(() => {
@@ -159,6 +175,19 @@ function Catalog() {
 
             <div className="page-container">
                 <div className="catalog-container">
+                    {toastMessage && (
+                        <div className="catalog-toast" role="alert">
+                            <span>{toastMessage}</span>
+                            <button
+                                type="button"
+                                className="catalog-toast__close"
+                                onClick={() => setToastMessage('')}
+                            >
+                                ×
+                            </button>
+                        </div>
+                    )}
+
                     {/* Отдельный верхний блок поиска */}
                     <form className="catalog-search-bar" onSubmit={handleSearchSubmit}>
                         <input
@@ -278,7 +307,7 @@ function Catalog() {
                                 key={movie.movie_id}
                                 movie={movie}
                                 sessions={Array.isArray(movie.sessions) ? movie.sessions : []}
-                                onSelectSession={(session) => setActiveSessionId(session.session_id)}
+                                onSelectSession={handleSelectSession}
                             />
                         ))}
                 </div>
