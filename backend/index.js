@@ -3,6 +3,7 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
+const multer = require("multer");
 const pool = require("./config/db");
 
 const authRoutes = require("./routes/authRoutes");
@@ -43,6 +44,20 @@ app.get("/api/halls", async (req, res) => {
             error: "Ошибка при получении списка залов",
         });
     }
+});
+
+// Обработка ошибок загрузки файлов (multer)
+app.use((err, req, res, next) => {
+    if (err instanceof multer.MulterError) {
+        if (err.code === "LIMIT_FILE_SIZE") {
+            return res.status(400).json({ error: "Размер постера не должен превышать 5 МБ" });
+        }
+        return res.status(400).json({ error: err.message });
+    }
+    if (err) {
+        return res.status(400).json({ error: err.message || "Ошибка загрузки файла" });
+    }
+    return next();
 });
 
 app.listen(PORT, () => {

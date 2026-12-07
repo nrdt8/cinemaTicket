@@ -1,0 +1,35 @@
+# Зависимости
+node_modules/
+*/node_modules/
+
+# Переменные окружения и секреты
+.env
+.env.*
+!.env.example
+
+# Загруженные файлы (постеры и медиа)
+uploads/
+backend/uploads/
+!uploads/.gitkeep
+!backend/uploads/.gitkeep
+
+# Логи и временные файлы
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Сборка фронтенда
+dist/
+build/
+.vite/
+
+# Кэш редакторов и ОС
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
