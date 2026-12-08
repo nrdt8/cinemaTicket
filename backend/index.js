@@ -25,7 +25,6 @@ app.use("/api/sessions", sessionsRoutes);
 app.use("/api/bookings", bookingsRoutes);
 app.use("/api/admin", adminRoutes);
 
-// Список активных залов для страницы модератора
 app.get("/api/halls", async (req, res) => {
     try {
         const { rows } = await pool.query(
@@ -46,7 +45,6 @@ app.get("/api/halls", async (req, res) => {
     }
 });
 
-// Обработка ошибок загрузки файлов (multer)
 app.use((err, req, res, next) => {
     if (err instanceof multer.MulterError) {
         if (err.code === "LIMIT_FILE_SIZE") {

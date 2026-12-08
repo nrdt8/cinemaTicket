@@ -9,4 +9,7 @@ const pool = new Pool({
     password: process.env.DB_PASSWORD
 });
 
+console.log("Database Connected");
+console.log("CinameTicket Running");
+
 module.exports = pool;
